@@ -170,8 +170,7 @@ def main():
                     time.sleep(min(delay, 30))
                 if send_rcon(cfg, command) and cmd_id:
                     done.append(cmd_id)
-            # On ne confirme QUE ce qui a réellement été livré: un échec RCON
-            # reste en file et sera retenté au prochain poll.
+            
             mark_done(cfg, done)
 
         for _ in range(cfg.interval):
